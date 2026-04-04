@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════
- * Sharks Map Odometry
+ * Sharks Odometry
  * script.js — Full application logic
  *
  * Módulos:
@@ -222,7 +222,7 @@ const ExportManager = (() => {
     const { state } = AppState;
     const header = [
       `# ═══════════════════════════════════════════════════`,
-      `# Sharks Map Odometry — Coordenadas de obstáculos`,
+      `# Sharks Odometry — Coordenadas de obstáculos`,
       `# Grid: ${state.rows} linhas × ${state.cols} colunas`,
       `# Escala: ${state.scale} mm/célula`,
       `# Total de obstáculos: ${obstacles.length}`,
@@ -616,7 +616,7 @@ const App = (() => {
     injectLogoBase64();
     loadDefaultFieldImage();
 
-    console.log('%c🦈 Sharks Map Odometry ready', 'color:#603e94;font-weight:bold;font-size:14px');
+    console.log('%c🦈 Sharks Odometry ready', 'color:#603e94;font-weight:bold;font-size:14px');
   }
   return { init };
 })();
