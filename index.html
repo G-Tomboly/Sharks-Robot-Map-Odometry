@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboMap — Field Obstacle Mapper</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║          TOP HEADER          ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="2" y="2" width="10" height="10" rx="2" fill="currentColor"/>
+          <rect x="16" y="2" width="10" height="10" rx="2" fill="currentColor" opacity="0.4"/>
+          <rect x="2" y="16" width="10" height="10" rx="2" fill="currentColor" opacity="0.4"/>
+          <rect x="16" y="16" width="10" height="10" rx="2" fill="#FF8C00"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-name">RoboMap</span>
+        <span class="brand-tag">Field Obstacle Mapper</span>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="badge">FLL / FRC</span>
+      <span class="badge badge-version">v1.0</span>
+    </div>
+  </header>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║          MAIN LAYOUT         ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <main class="app-layout">
+
+    <!-- ── LEFT SIDEBAR ─────────────── -->
+    <aside class="sidebar">
+
+      <!-- Upload Panel -->
+      <section class="panel" id="panel-upload">
+        <h3 class="panel-title">
+          <span class="panel-num">01</span> Field Image
+        </h3>
+        <label class="upload-zone" id="upload-zone" for="file-input">
+          <div class="upload-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <path d="M18 4L18 24M18 4L12 10M18 4L24 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 28H32V30C32 31.1 31.1 32 30 32H6C4.9 32 4 31.1 4 30V28Z" fill="currentColor" opacity="0.2"/>
+              <path d="M4 28H32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-label">Drop image or click to browse</p>
+          <p class="upload-sub">PNG, JPG — field top-down view</p>
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" hidden />
+        </label>
+        <div class="upload-filename" id="upload-filename" hidden>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#4ade80" stroke-width="1.5"/><path d="M4 7L6.5 9.5L10 5" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span id="filename-text">—</span>
+        </div>
+      </section>
+
+      <!-- Grid Config -->
+      <section class="panel" id="panel-grid">
+        <h3 class="panel-title">
+          <span class="panel-num">02</span> Grid Config
+        </h3>
+
+        <div class="control-row">
+          <label class="control-label">Rows</label>
+          <div class="slider-group">
+            <input type="range" id="rows-slider" min="2" max="60" value="20" class="slider" />
+            <span class="slider-val" id="rows-val">20</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label class="control-label">Columns</label>
+          <div class="slider-group">
+            <input type="range" id="cols-slider" min="2" max="60" value="20" class="slider" />
+            <span class="slider-val" id="cols-val">20</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label class="control-label">Scale <span class="unit-tag">mm/cell</span></label>
+          <div class="slider-group">
+            <input type="range" id="scale-slider" min="10" max="500" value="50" step="5" class="slider" />
+            <span class="slider-val" id="scale-val">50</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label class="control-label">Opacity</label>
+          <div class="slider-group">
+            <input type="range" id="opacity-slider" min="10" max="90" value="55" class="slider" />
+            <span class="slider-val" id="opacity-val">55%</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label class="control-label">Grid lines</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="grid-toggle" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Stats Panel -->
+      <section class="panel" id="panel-stats">
+        <h3 class="panel-title">
+          <span class="panel-num">03</span> Status
+        </h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-val" id="stat-obstacles">0</span>
+            <span class="stat-label">Obstacles</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val" id="stat-free">400</span>
+            <span class="stat-label">Free cells</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val" id="stat-total">400</span>
+            <span class="stat-label">Total cells</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val" id="stat-pct">0%</span>
+            <span class="stat-label">Coverage</span>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <section class="panel panel-actions">
+        <h3 class="panel-title">
+          <span class="panel-num">04</span> Actions
+        </h3>
+        <button class="btn btn-primary" id="btn-export-py">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12L2 14H14V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 2V10M8 10L5 7M8 10L11 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Export Python (.py)
+        </button>
+        <button class="btn btn-secondary" id="btn-export-json">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12L2 14H14V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 2V10M8 10L5 7M8 10L11 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Export JSON
+        </button>
+        <button class="btn btn-ghost" id="btn-copy">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11V3C3 2.4 3.4 2 4 2H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Copy to Clipboard
+        </button>
+        <button class="btn btn-danger" id="btn-clear">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4H14M5 4V3C5 2.4 5.4 2 6 2H10C10.6 2 11 2.4 11 3V4M6 7V12M10 7V12M3 4L4 14H12L13 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Clear All Obstacles
+        </button>
+      </section>
+
+    </aside>
+
+    <!-- ── CANVAS AREA ───────────────── -->
+    <div class="canvas-wrapper">
+      <!-- Drop overlay -->
+      <div class="drop-overlay" id="drop-overlay">
+        <div class="drop-msg">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40H40" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+          <p>Drop field image here</p>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-graphic">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <rect x="10" y="10" width="60" height="60" rx="4" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" opacity="0.4"/>
+            <!-- grid pattern -->
+            <line x1="30" y1="10" x2="30" y2="70" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+            <line x1="50" y1="10" x2="50" y2="70" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+            <line x1="10" y1="30" x2="70" y2="30" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+            <line x1="10" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+            <!-- center icon -->
+            <rect x="34" y="34" width="12" height="12" rx="2" fill="currentColor" opacity="0.5"/>
+            <path d="M40 20L40 28M40 52L40 60M20 40L28 40M52 40L60 40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+          </svg>
+        </div>
+        <p class="empty-title">No field loaded</p>
+        <p class="empty-sub">Upload a top-down image of your robotics field<br/>to start mapping obstacles</p>
+        <label class="btn btn-primary" for="file-input" style="cursor:pointer;display:inline-flex;margin-top:1rem;">
+          Upload Field Image
+        </label>
+      </div>
+
+      <!-- The actual canvas -->
+      <canvas id="field-canvas" hidden></canvas>
+
+      <!-- Canvas toolbar (shown when image is loaded) -->
+      <div class="canvas-toolbar" id="canvas-toolbar" hidden>
+        <span class="toolbar-hint">
+          <kbd>Click</kbd> toggle obstacle &nbsp;·&nbsp; <kbd>Drag</kbd> paint multiple cells
+        </span>
+        <span class="toolbar-coords" id="toolbar-coords">—</span>
+      </div>
+    </div>
+
+    <!-- ── RIGHT PANEL (OUTPUT) ──────── -->
+    <aside class="output-panel">
+      <section class="panel output-section">
+        <div class="output-header">
+          <h3 class="panel-title" style="margin:0">
+            <span class="panel-num">05</span> Output Preview
+          </h3>
+          <div class="output-tabs">
+            <button class="tab-btn active" data-tab="python">Python</button>
+            <button class="tab-btn" data-tab="json">JSON</button>
+          </div>
+        </div>
+
+        <div class="output-body">
+          <pre class="code-block" id="output-python"><code id="code-python"><span class="code-comment"># No obstacles selected yet</span>
+<span class="code-comment"># Mark cells on the field to generate coordinates</span>
+
+OBSTACULOS = []</code></pre>
+
+          <pre class="code-block hidden" id="output-json"><code id="code-json"><span class="code-comment">// No obstacles selected yet</span>
+[]</code></pre>
+        </div>
+      </section>
+
+      <!-- Visual obstacle list -->
+      <section class="panel" id="panel-obstacle-list">
+        <h3 class="panel-title">
+          <span class="panel-num">06</span> Obstacle List
+        </h3>
+        <div class="obstacle-list" id="obstacle-list">
+          <p class="list-empty">No obstacles marked yet</p>
+        </div>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- ── TOAST NOTIFICATION ──────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
