@@ -13,7 +13,6 @@
   <header class="app-header">
     <div class="header-brand">
       <div class="brand-logo-wrap">
-        <!-- src preenchido via base64 pelo script.js -->
         <img id="brand-logo-img" alt="Sharks Logo" class="brand-logo" src="" />
       </div>
       <div>
@@ -29,36 +28,41 @@
 
   <main class="app-layout">
 
-    <!-- ── SIDEBAR ESQUERDA ── -->
+    <!-- ── SIDEBAR ── -->
     <aside class="sidebar">
 
+      <!-- Panel 01: Upload — some quando imagem carregada -->
       <section class="panel" id="panel-upload">
         <h3 class="panel-title">
-          <span class="panel-num">01</span> Field Image
+          <span class="panel-num">01</span> Campo
         </h3>
         <label class="upload-zone" id="upload-zone" for="file-input">
           <div class="upload-icon">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-              <path d="M18 4L18 24M18 4L12 10M18 4L24 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M4 28H32V30C32 31.1 31.1 32 30 32H6C4.9 32 4 31.1 4 30V28Z" fill="currentColor" opacity="0.2"/>
-              <path d="M4 28H32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path d="M16 4L16 22M16 4L11 9M16 4L21 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 26H28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
           </div>
           <p class="upload-label">Soltar imagem ou clicar</p>
-          <p class="upload-sub">PNG, JPG — vista superior do campo</p>
+          <p class="upload-sub">PNG / JPG — vista superior</p>
           <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" hidden />
         </label>
         <div class="upload-filename" id="upload-filename" hidden>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#4ade80" stroke-width="1.5"/><path d="M4 7L6.5 9.5L10 5" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round"/></svg>
           <span id="filename-text">—</span>
         </div>
+        <!-- Botão trocar imagem (só aparece quando há imagem) -->
+        <button class="btn btn-ghost btn-sm" id="btn-change-img" hidden>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7C2 4.24 4.24 2 7 2C9.76 2 12 4.24 12 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 7C12 9.76 9.76 12 7 12C4.24 12 2 9.76 2 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2"/><path d="M10 5L12 7L14 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Trocar imagem
+        </button>
       </section>
 
+      <!-- Panel 02: Grid -->
       <section class="panel" id="panel-grid">
         <h3 class="panel-title">
           <span class="panel-num">02</span> Configurar Grade
         </h3>
-
         <div class="control-row">
           <label class="control-label">Linhas</label>
           <div class="slider-group">
@@ -66,7 +70,6 @@
             <span class="slider-val" id="rows-val">20</span>
           </div>
         </div>
-
         <div class="control-row">
           <label class="control-label">Colunas</label>
           <div class="slider-group">
@@ -74,7 +77,6 @@
             <span class="slider-val" id="cols-val">20</span>
           </div>
         </div>
-
         <div class="control-row">
           <label class="control-label">Escala <span class="unit-tag">mm/célula</span></label>
           <div class="slider-group">
@@ -82,7 +84,6 @@
             <span class="slider-val" id="scale-val">50</span>
           </div>
         </div>
-
         <div class="control-row">
           <label class="control-label">Opacidade</label>
           <div class="slider-group">
@@ -90,7 +91,6 @@
             <span class="slider-val" id="opacity-val">55%</span>
           </div>
         </div>
-
         <div class="control-row">
           <label class="control-label">Linhas da grade</label>
           <label class="toggle-switch">
@@ -100,6 +100,7 @@
         </div>
       </section>
 
+      <!-- Panel 03: Stats -->
       <section class="panel" id="panel-stats">
         <h3 class="panel-title">
           <span class="panel-num">03</span> Status
@@ -127,6 +128,7 @@
         </div>
       </section>
 
+      <!-- Panel 04: Ações -->
       <section class="panel panel-actions">
         <h3 class="panel-title">
           <span class="panel-num">04</span> Ações
@@ -151,8 +153,9 @@
 
     </aside>
 
-    <!-- ── CANVAS CENTRAL ── -->
-    <div class="canvas-wrapper">
+    <!-- ── CANVAS ── -->
+    <div class="canvas-wrapper" id="canvas-wrapper">
+
       <div class="drop-overlay" id="drop-overlay">
         <div class="drop-msg">
           <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40H40" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
@@ -160,6 +163,7 @@
         </div>
       </div>
 
+      <!-- Empty state (some quando imagem carrega) -->
       <div class="empty-state" id="empty-state">
         <div class="empty-graphic">
           <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
@@ -171,16 +175,17 @@
             <rect x="34" y="34" width="12" height="12" rx="2" fill="currentColor" opacity="0.5"/>
           </svg>
         </div>
-        <p class="empty-title">Carregando tapete...</p>
-        <p class="empty-sub">O tapete FLL Unearthed será carregado automaticamente</p>
+        <p class="empty-title">Carregando tapete FLL...</p>
+        <p class="empty-sub">O tapete Unearthed será carregado automaticamente</p>
         <label class="btn btn-primary" for="file-input" style="cursor:pointer;display:inline-flex;margin-top:1rem;">
           Ou enviar outra imagem
         </label>
       </div>
 
-      <canvas id="field-canvas" hidden></canvas>
+      <!-- Canvas — único elemento de desenho -->
+      <canvas id="field-canvas"></canvas>
 
-      <div class="canvas-toolbar" id="canvas-toolbar" hidden>
+      <div class="canvas-toolbar" id="canvas-toolbar">
         <span class="toolbar-hint">
           <kbd>Clique</kbd> marca obstáculo &nbsp;·&nbsp; <kbd>Arraste</kbd> pinta múltiplas células
         </span>
@@ -188,7 +193,7 @@
       </div>
     </div>
 
-    <!-- ── PAINEL DIREITO ── -->
+    <!-- ── OUTPUT ── -->
     <aside class="output-panel">
       <section class="panel output-section">
         <div class="output-header">
@@ -221,7 +226,6 @@ OBSTACULOS = []</code></pre>
   </main>
 
   <div class="toast" id="toast"></div>
-
   <script src="script.js"></script>
 </body>
 </html>
