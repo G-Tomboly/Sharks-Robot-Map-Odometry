@@ -3,7 +3,7 @@
 > Ferramenta web para times de robótica FLL mapear obstáculos no campo visualmente e exportar coordenadas reais para algoritmos de navegação autônoma.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/SEU_USUARIO/sharks-odometry/main/team-photo.jpeg" alt="Sharks FLL" width="600" />
+  <img src="team-photo.jpeg" alt="Sharks FLL" width="600" />
 </p>
 
 <p align="center">
@@ -81,7 +81,7 @@ OBSTACULOS = [
 ]
 ```
 
-Cole direto no seu código Python de navegação autônoma. ✅
+Antes de integrar ao código Python, confirme a escala real, a origem dos eixos e o sentido de Y utilizado pelo sistema de navegação. Os limites exportados representam regiões da grade, não a geometria exata do obstáculo; valide a margem de segurança no robô físico.
 
 ---
 
@@ -103,14 +103,12 @@ python -m http.server 8080
 ## ☁️ Deploy (Vercel)
 
 ```bash
-git init
-git add .
-git commit -m "initial commit"
-git remote add origin https://github.com/SEU_USUARIO/sharks-odometry.git
-git push -u origin main
+git clone https://github.com/G-Tomboly/Sharks-Robot-Map-Odometry.git
+cd Sharks-Robot-Map-Odometry
+python -m http.server 8080
 ```
 
-Depois: [vercel.com](https://vercel.com) → New Project → Importar repo → Deploy
+Para hospedar uma cópia: importe o repositório na [Vercel](https://vercel.com) e publique como site estático. A versão existente está disponível em [Sharks Robot Map Odometry](https://sharks-robot-map-odometry.vercel.app/).
 
 **Framework:** `Other` | **Build command:** vazio | **Output dir:** vazio
 
